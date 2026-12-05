@@ -18,7 +18,7 @@ export default defineConfig(() => {
           'pwa-512x512.png',
           'logo-mark.png',
           'logo-icon.png',
-          'og-image.png',
+          'og-image.jpg',
         ],
         manifest: {
           id: '/',
