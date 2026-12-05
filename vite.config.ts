@@ -12,13 +12,20 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
+        includeAssets: [
+          'apple-touch-icon.png',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'logo-mark.png',
+          'logo-icon.png',
+          'og-image.png',
+        ],
         manifest: {
           id: '/',
           name: 'GPIB Jemaat Nehemia',
           short_name: 'Nehemia',
-          description: 'Jadwal ibadah, renungan harian, warta jemaat, dan kisah GPIB Jemaat Nehemia.',
-          theme_color: '#33306B',
+          description: 'Jadwal ibadah, renungan harian, warta jemaat, dan kisah GPIB Jemaat Nehemia Cibogo, Bogor.',
+          theme_color: '#171512',
           background_color: '#F3EEE4',
           display: 'standalone',
           start_url: '/',

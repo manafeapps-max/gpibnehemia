@@ -140,8 +140,9 @@ export const PublicDesktopHeader: React.FC<{
       <button
         type="button"
         onClick={() => onSelectTab('beranda')}
-        className="flex items-baseline gap-2 whitespace-nowrap shrink-0 cursor-pointer text-left"
+        className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer text-left"
       >
+        <img src="/logo-mark.png" alt="" className="w-7 h-7 object-contain shrink-0" />
         <span className="font-display text-[26px] font-semibold tracking-[-0.01em] text-[#1C1A17]">
           Nehemia
         </span>

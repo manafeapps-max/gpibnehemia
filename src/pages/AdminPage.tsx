@@ -551,7 +551,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitAdmin }) => {
     <div className="min-h-screen bg-[#F3EEE4] text-[#1C1A17] flex flex-col lg:flex-row pb-24 lg:pb-0">
       {/* DESKTOP SIDEBAR */}
       <aside className="hidden lg:flex flex-col w-[260px] shrink-0 bg-[#FBF8F2] border-r border-[#DDD5C6] px-3.5 py-5.5 min-h-screen">
-        <div className="px-2.5 pb-5 flex items-baseline gap-2">
+        <div className="px-2.5 pb-5 flex items-center gap-2">
+          <img src="/logo-mark.png" alt="" className="w-6 h-6 object-contain shrink-0" />
           <span className="font-display text-[24px] font-semibold tracking-[-0.01em]">Nehemia</span>
           <span className="text-[12px] tracking-[0.16em] font-semibold text-[#615A50]">ADMIN</span>
         </div>
@@ -628,7 +629,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitAdmin }) => {
           >
             {mobileDrawer ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-          <div className="flex items-baseline gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <img src="/logo-mark.png" alt="" className="w-5 h-5 object-contain shrink-0" />
             <span className="font-display text-[22px] font-semibold">Nehemia</span>
             <span className="text-[11px] tracking-[0.16em] font-semibold text-[#615A50]">ADMIN</span>
           </div>

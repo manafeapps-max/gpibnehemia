@@ -143,9 +143,9 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src="/icon.svg"
+                src="/logo-icon.png"
                 alt=""
-                className="w-8 h-8 rounded-lg border border-[#FBF8F2]/25 bg-[#171512]/40 p-1 shrink-0"
+                className="w-8 h-8 rounded-lg shadow-sm shrink-0"
               />
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                 <span className="font-display text-[22px] font-semibold tracking-[-0.01em] text-[#FBF8F2]">
