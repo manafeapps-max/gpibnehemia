@@ -1,0 +1,6 @@
+{
+  "name": "GPIB Nehemia",
+  "description": "PWA mobile-first GPIB Jemaat Nehemia untuk jadwal ibadah, renungan harian, warta dan berita, pelayan, sejarah jemaat, serta dasbor admin berbasis peran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

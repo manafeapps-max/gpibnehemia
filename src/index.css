@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --color-paper: #F3EEE4;
+  --color-surface: #FBF8F2;
+  --color-sacred-dark: #171512;
+  --color-ink: #1C1A17;
+  --color-muted: #615A50;
+  --color-line: #DDD5C6;
+  --color-divider: #CFC5B1;
+  --color-stone: #D9CFBB;
+  --radius-card: 16px;
+  --radius-arch: 110px 110px 10px 10px;
+}
+
+:root {
+  --aksen: #1C1A17;
+  --aksen-deep: #221E1A;
+  --aksen-soft: rgba(28, 26, 23, 0.06);
+  --aksen-border: rgba(226, 180, 120, 0.28);
+  --aksen-fg: #FBF8F2;
+  --glow: #E2B478;
+  --aksen-safe-text: #7A5A12;
+  --liturgi-dot: #7E5BA6;
+}
+
+[data-masa="adven"] {
+  --liturgi-dot: #7E5BA6;
+}
+
+[data-masa="biasa"] {
+  --liturgi-dot: #3B6E52;
+}
+
+[data-masa="natal"] {
+  --liturgi-dot: #E5C158;
+}
+
+[data-masa="prapaska"] {
+  --liturgi-dot: #8C4A6B;
+}
+
+[data-masa="pentakosta"] {
+  --liturgi-dot: #C94A3F;
+}
+
+html {
+  background-color: #F3EEE4;
+  color: #1C1A17;
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #F3EEE4;
+  color: #1C1A17;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dropcap for Renungan first paragraph */
+.renungan-dropcap::first-letter {
+  float: left;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 4.1em;
+  line-height: 0.8;
+  padding: 0.08em 0.12em 0 0;
+  font-weight: 500;
+}
+
+/* Subtle custom scrollbars for horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for iOS bottom bar */
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
