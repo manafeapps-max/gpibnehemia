@@ -170,13 +170,15 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
         <div className="relative z-10 max-w-6xl w-full mx-auto px-5 md:px-6 pt-16 pb-9 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
             <SacredReveal delay={0.05}>
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#FBF8F2]/20 bg-[#171512]/50 backdrop-blur-sm text-[12px] tracking-[0.18em] font-semibold text-[#F3E2B3]">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full border border-[#FBF8F2]/20 bg-[#171512]/50 backdrop-blur-sm text-[10px] sm:text-[12px] tracking-[0.10em] sm:tracking-[0.18em] font-semibold text-[#F3E2B3] whitespace-nowrap max-w-full">
                 <span
                   aria-hidden="true"
-                  className="w-2 h-2 rounded-full"
+                  className="w-2 h-2 rounded-full shrink-0"
                   style={{ backgroundColor: masaStyle.glow }}
                 />
-                <span>{settings.churchName.toUpperCase()} · {settings.city.toUpperCase()}</span>
+                <span className="truncate">
+                  {settings.churchName.toUpperCase()} · {settings.city.replace(',', ' ·').toUpperCase()}
+                </span>
               </div>
             </SacredReveal>
 
