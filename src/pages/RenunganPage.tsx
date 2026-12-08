@@ -132,7 +132,7 @@ export const RenunganPage: React.FC<RenunganPageProps> = ({ onBack }) => {
         imageAlt="Meja doa dengan Alkitab dan lilin pagi hari"
         eyebrow={`RENUNGAN HARIAN · ${masaStyle.upper}`}
         title="Saat Teduh & Firman"
-        subtitle="Bacaan harian jemaat dengan mode baca nyaman (Terang, Sepia, Malam) dan penyimpanan offline."
+        subtitle="Sejenak berdiam diri di hadirat Tuhan, merenungkan firman-Nya, dan menimba kekuatan baru untuk hari ini."
         masaStyle={masaStyle}
         onBack={onBack}
         mobileRightSlot={
