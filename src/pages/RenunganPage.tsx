@@ -135,22 +135,11 @@ export const RenunganPage: React.FC<RenunganPageProps> = ({ onBack }) => {
         subtitle="Sejenak berdiam diri di hadirat Tuhan, merenungkan firman-Nya, dan menimba kekuatan baru untuk hari ini."
         masaStyle={masaStyle}
         onBack={onBack}
-        mobileRightSlot={
-          <button
-            type="button"
-            onClick={() => setPanelOpen((v) => !v)}
-            aria-label="Pengaturan bacaan"
-            aria-expanded={panelOpen}
-            className="min-w-[44px] min-h-[44px] rounded-full border border-[#FBF8F2]/25 bg-[#171512]/55 backdrop-blur-md font-display text-[18px] font-medium px-3 text-[#FBF8F2] cursor-pointer"
-          >
-            Aa
-          </button>
-        }
       />
 
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-5 md:pt-7">
-        {/* Desktop Aa bar */}
-        <div className="hidden md:flex items-center justify-between mb-4">
+        {/* Reader Aa bar (mobile & desktop) */}
+        <div className="flex items-center justify-between mb-4">
           <span className="text-[12px] tracking-[0.2em] font-semibold" style={{ color: theme.sub }}>
             MODE BACA RENUNGAN
           </span>

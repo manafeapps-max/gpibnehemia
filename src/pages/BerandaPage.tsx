@@ -276,25 +276,15 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
               style={{ backgroundColor: masaStyle.glow }}
             />
             <div className="relative z-10">
-              <div className="flex items-center justify-between gap-4">
-                <div className="inline-flex items-center gap-2">
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: masaStyle.glow }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[12px] tracking-[0.2em] font-semibold text-[#F3E2B3]">
-                    RENUNGAN HARI INI
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab('renungan')}
-                  aria-label="Buka pengaturan ukuran huruf dan mode baca renungan"
-                  className="text-[13px] font-semibold rounded-md px-2.5 py-1 min-h-[36px] min-w-[40px] border border-[#FBF8F2]/35 text-[#FBF8F2] cursor-pointer transition-opacity hover:opacity-100 opacity-90"
-                >
-                  Aa
-                </button>
+              <div className="inline-flex items-center gap-2">
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: masaStyle.glow }}
+                  aria-hidden="true"
+                />
+                <span className="text-[12px] tracking-[0.2em] font-semibold text-[#F3E2B3]">
+                  RENUNGAN HARI INI
+                </span>
               </div>
               <div className="text-[14px] mt-1.5 text-[#D9CFBB]">{todayDevotional.dateLabel}</div>
 
