@@ -317,12 +317,6 @@ export const RenunganPage: React.FC<RenunganPageProps> = ({ onBack }) => {
           <p className="mt-2 font-display italic text-[26px] sm:text-[28px] leading-[1.28]">
             {current.keyQuote}
           </p>
-          <div
-            className="mt-3.5 text-[13px] tracking-[0.16em] font-semibold"
-            style={{ color: theme.sub }}
-          >
-            KALIMAT KUNCI · {current.author.toUpperCase()}
-          </div>
         </section>
 
         {/* Body */}
