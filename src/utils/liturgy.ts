@@ -1,4 +1,4 @@
-import { BibleRef, MasaLiturgi } from '../types/church';
+import { BibleRef, MasaLiturgi, ServiceOccurrence, ServiceRule } from '../types/church';
 
 export interface MasaStyle {
   key: MasaLiturgi;
@@ -250,4 +250,55 @@ export function getPostActivityImage(post: {
     return '/images/fellowship-warm.jpg';
   }
   return '/images/fellowship-warm.jpg';
+}
+
+const DOW_SHORT_ID = ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
+
+/**
+ * Generates a 7-day rolling schedule starting from today (or `startDate`)
+ * based on `serviceRules`, preserving any manual overrides/cancellations in `overrides`.
+ */
+export function generateRollingOccurrences(
+  rules: ServiceRule[],
+  overrides: ServiceOccurrence[],
+  startDate: Date = new Date()
+): ServiceOccurrence[] {
+  const base = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+  const result: ServiceOccurrence[] = [];
+
+  for (let offset = 0; offset < 7; offset += 1) {
+    const d = new Date(base);
+    d.setDate(base.getDate() + offset);
+
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const dateISO = `${y}-${m}-${day}`;
+    const dow = DOW_SHORT_ID[d.getDay()];
+    const dayNum = String(d.getDate());
+
+    const matchingRules = rules.filter((r) => r.dayOfWeek === d.getDay());
+    for (const rule of matchingRules) {
+      const existing = overrides.find((o) => o.ruleId === rule.id && o.dateISO === dateISO);
+      if (existing) {
+        result.push(existing);
+      } else {
+        result.push({
+          id: `occ-${rule.id}-${dateISO}`,
+          ruleId: rule.id,
+          dateISO,
+          dow,
+          dayNum,
+          category: rule.category,
+          time: rule.time,
+          name: rule.name,
+          subtitle: rule.fullName,
+          place: rule.place,
+          isHighlighted: rule.category === 'raya',
+        });
+      }
+    }
+  }
+
+  return result;
 }

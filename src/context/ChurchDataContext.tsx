@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   INITIAL_ANNOUNCEMENTS,
   INITIAL_AUDIT_LOGS,
@@ -49,7 +49,7 @@ import {
   ServiceRule,
   WartaEdition,
 } from '../types/church';
-import { detectMasaFromDate, MASA_CONFIG } from '../utils/liturgy';
+import { detectMasaFromDate, generateRollingOccurrences, MASA_CONFIG } from '../utils/liturgy';
 
 const STORAGE_KEY = 'gpib_nehemia_store_v2';
 const PREFS_KEY = 'gpib_nehemia_reader_prefs_v1';
@@ -833,30 +833,52 @@ export const ChurchDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
   };
 
+  const rollingOccurrences = useMemo(
+    () => generateRollingOccurrences(store.serviceRules, store.occurrences),
+    [store.serviceRules, store.occurrences]
+  );
+
   const updateOccurrence = (
     id: string,
     partial: Partial<ServiceOccurrence>,
     actorName = adminUser?.displayName || 'Sekretariat'
   ) => {
+    const existing = store.occurrences.find((o) => o.id === id);
+    const base = existing || rollingOccurrences.find((o) => o.id === id);
+    if (!base) return;
+
+    const updated: ServiceOccurrence = { ...base, ...partial };
+
     setStore((prev) => {
-      const target = prev.occurrences.find((o) => o.id === id);
+      const hasExisting = prev.occurrences.some((o) => o.id === id);
       return {
         ...prev,
-        occurrences: prev.occurrences.map((o) => (o.id === id ? { ...o, ...partial } : o)),
+        occurrences: hasExisting
+          ? prev.occurrences.map((o) => (o.id === id ? updated : o))
+          : [...prev.occurrences, updated],
         auditLogs: appendAudit(
           prev.auditLogs,
-          `memperbarui jadwal ${target?.name || 'ibadah'}`,
+          `memperbarui jadwal ${updated.name}`,
           actorName
         ),
       };
     });
     if (supabase && adminUser) {
-      const dbPatch: Record<string, unknown> = {};
-      if (partial.time !== undefined) dbPatch.time = partial.time;
-      if (partial.place !== undefined) dbPatch.place = partial.place;
-      if (partial.isCancelled !== undefined) dbPatch.is_cancelled = partial.isCancelled;
-      if (partial.exceptionNote !== undefined) dbPatch.exception_note = partial.exceptionNote;
-      void supabase.from('service_occurrences').update(dbPatch).eq('id', id);
+      void supabase.from('service_occurrences').upsert({
+        id: updated.id,
+        rule_id: updated.ruleId,
+        date_iso: updated.dateISO,
+        dow: updated.dow,
+        day_num: updated.dayNum,
+        category: updated.category,
+        time: updated.time,
+        name: updated.name,
+        subtitle: updated.subtitle,
+        place: updated.place,
+        is_highlighted: Boolean(updated.isHighlighted),
+        is_cancelled: Boolean(updated.isCancelled),
+        exception_note: updated.exceptionNote ?? null,
+      });
     }
   };
 
@@ -1109,6 +1131,7 @@ export const ChurchDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     <ChurchDataContext.Provider
       value={{
         ...store,
+        occurrences: rollingOccurrences,
         activeMasa,
         readerPrefs,
         reminders,
