@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useChurchData } from '../context/ChurchDataContext';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { MasaLiturgi, MediaAsset, PublicTab } from '../types/church';
 import { MasaStyle, formatBibleRef, getSabdaUrl, MASA_CONFIG } from '../utils/liturgy';
 import { SacredReveal } from './MotionPrimitives';
@@ -367,16 +368,20 @@ export const BottomNav: React.FC<{
 };
 
 export const TataIbadahModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  useBodyScrollLock(true);
   const { warta, activeMasa } = useChurchData();
   const latestWarta = warta.find((w) => w.status === 'published') || warta[0];
   const cfg = MASA_CONFIG[activeMasa];
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tata-ibadah-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="w-full max-w-lg max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] text-[#1C1A17] shadow-2xl overflow-hidden">
         <div
@@ -404,7 +409,7 @@ export const TataIbadahModal: React.FC<{ onClose: () => void }> = ({ onClose }) 
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto space-y-4">
+        <div className="p-6 overflow-y-auto overscroll-contain space-y-4">
           <p className="text-[14px] text-[#615A50] pb-3 border-b border-[#CFC5B1]">
             {latestWarta.pelayananInfo}
           </p>
@@ -458,15 +463,19 @@ export const TataIbadahModal: React.FC<{ onClose: () => void }> = ({ onClose }) 
 };
 
 export const PetunjukArahModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  useBodyScrollLock(true);
   const { settings } = useChurchData();
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${settings.mapsQuery}`;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="peta-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] p-6 text-[#1C1A17] shadow-2xl">
         <div className="flex items-start justify-between gap-4">
@@ -534,6 +543,7 @@ export const Modal: React.FC<{
   children: React.ReactNode;
 }> = ({ open, onClose, title, maxWidthClass = 'max-w-lg', children }) => {
   const titleId = useId();
+  useBodyScrollLock(open);
 
   useEffect(() => {
     if (!open) return;
@@ -548,7 +558,7 @@ export const Modal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1C1A17]/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-5"
+      className="fixed inset-0 z-50 bg-[#1C1A17]/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-5 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -572,7 +582,7 @@ export const Modal: React.FC<{
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-5 overflow-y-auto">{children}</div>
+        <div className="p-5 overflow-y-auto overscroll-contain">{children}</div>
       </div>
     </div>
   );

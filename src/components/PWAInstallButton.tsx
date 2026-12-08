@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -9,6 +10,7 @@ interface PWAInstallButtonProps {
 export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'compact' }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  useBodyScrollLock(showIOSGuide);
 
   if (isInstalled) {
     return null;
@@ -65,10 +67,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
 
         {showIOSGuide && (
           <div
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 p-4"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 p-4 overscroll-contain"
             role="dialog"
             aria-modal="true"
             aria-labelledby="ios-install-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowIOSGuide(false);
+            }}
           >
             <div className="w-full max-w-md rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] p-6 text-[#1C1A17] shadow-xl">
               <div className="flex items-center justify-between">

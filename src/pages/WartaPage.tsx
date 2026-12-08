@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Download, X } from 'lucide-react';
 import { AtmosphericPageHeader, MediaArch } from '../components/ChurchUI';
 import { useChurchData } from '../context/ChurchDataContext';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { PostItem, WartaEdition } from '../types/church';
 import { getPostActivityImage, MASA_CONFIG } from '../utils/liturgy';
 
@@ -35,6 +36,7 @@ export const WartaPage: React.FC<WartaPageProps> = ({
   }, [initialPost]);
   const [readingWarta, setReadingWarta] = useState<WartaEdition | null>(null);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  useBodyScrollLock(Boolean(readingPost || readingWarta || showSubmitModal));
   const [submitForm, setSubmitForm] = useState({ name: '', contact: '', subject: '', message: '' });
   const [submitDone, setSubmitDone] = useState(false);
 
@@ -397,9 +399,12 @@ export const WartaPage: React.FC<WartaPageProps> = ({
       {/* Article / Post Reader Modal */}
       {readingPost && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleClosePost();
+          }}
         >
           <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] text-[#1C1A17] shadow-2xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[#DDD5C6] flex items-center justify-between">
@@ -416,7 +421,7 @@ export const WartaPage: React.FC<WartaPageProps> = ({
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 overflow-y-auto space-y-4">
+            <div className="p-6 overflow-y-auto overscroll-contain space-y-4">
               <h2 className="font-display text-[30px] sm:text-[34px] font-medium leading-[1.12]">
                 {readingPost.title}
               </h2>
@@ -434,9 +439,12 @@ export const WartaPage: React.FC<WartaPageProps> = ({
       {/* Warta Reader Modal */}
       {readingWarta && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setReadingWarta(null);
+          }}
         >
           <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] text-[#1C1A17] shadow-2xl overflow-hidden">
             <div
@@ -508,9 +516,12 @@ export const WartaPage: React.FC<WartaPageProps> = ({
       {/* Submit Story Modal */}
       {showSubmitModal && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowSubmitModal(false);
+          }}
         >
           <div className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] p-6 text-[#1C1A17] shadow-2xl">
             <div className="flex items-center justify-between">

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
 import { MediaArch } from '../components/ChurchUI';
 import { useChurchData } from '../context/ChurchDataContext';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { MASA_CONFIG } from '../utils/liturgy';
 
 interface SejarahPageProps {
@@ -12,6 +13,7 @@ interface SejarahPageProps {
 export const SejarahPage: React.FC<SejarahPageProps> = ({ onBack, onOpenPresbiter }) => {
   const { activeMasa, eras, people, media, settings, submitInbox } = useChurchData();
   const [showStoryModal, setShowStoryModal] = useState(false);
+  useBodyScrollLock(showStoryModal);
   const [storyForm, setStoryForm] = useState({ name: '', contact: '', message: '' });
   const [storySent, setStorySent] = useState(false);
 
@@ -225,9 +227,12 @@ export const SejarahPage: React.FC<SejarahPageProps> = ({ onBack, onOpenPresbite
 
       {showStoryModal && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1A17]/60 sm:p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowStoryModal(false);
+          }}
         >
           <div className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FBF8F2] border border-[#DDD5C6] p-6 text-[#1C1A17] shadow-2xl">
             <div className="flex items-center justify-between">
